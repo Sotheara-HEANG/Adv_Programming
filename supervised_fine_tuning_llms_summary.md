@@ -180,19 +180,4 @@ Load a checkpoint directly, or apply the checkpoint adapter on the base model it
 
 ---
 
-## 8. Quick self-test
-
-1. What is fine-tuning, in one sentence?
-2. When would you use a model-specific loader instead of AutoModel?
-3. What does quantization change, and why do it?
-4. What does `apply_chat_template()` do?
-5. What does a data collator handle before a batch reaches the model?
-6. LoRA, r = 8, W is 512 × 512 — how many parameters are trained, and what is saved?
-7. Train loss is falling but val loss is rising. What is happening?
-8. What does a checkpoint contain, beyond the model weights?
-
-**Answers:** 1. Adapting a pretrained model to a new task by continuing training on a small task dataset. 2. When you know the exact architecture. 3. It lowers weight / activation precision (e.g. FP32 → INT8 / FP16) to make the model smaller, faster, more efficient. 4. It converts conversation-format data into a single text string in the chat model's expected format. 5. Tokenization, padding, masks / labels, and chat templates for some collators. 6. 8,192 parameters; 97% saved vs 262,144. 7. Overfitting. 8. Optimizer state and metadata such as training step and loss.
-
----
-
 *Prepared from Supervised_Fine-tuning_LLMs-1.pdf (34 slides, VANN Visal). Only values printed in the slides are used here — no extra hyperparameters were invented.*
